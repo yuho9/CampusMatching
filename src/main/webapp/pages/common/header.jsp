@@ -4,14 +4,16 @@
 
 <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
+<link rel="stylesheet" href="${ctx}/assets/cotton/brand.css">
+<script defer src="${ctx}/assets/cotton/avatar.js"></script>
 <header class="site-header">
 
     <a class="brand" href="${ctx}/">
         <img
-            src="${ctx}/assets/logo-mark.png"
-            alt="팀플 매칭 로고"
+            src="${ctx}/assets/cotton/logo.png"
+            alt=""
             class="brand-logo">
-        <span>팀플 매칭</span>
+        <span>Campus Matching</span>
     </a>
 
     <nav class="header-nav" aria-label="주요 메뉴">
@@ -52,26 +54,11 @@
                    href="${ctx}/mypage"
                    aria-label="마이페이지로 이동">
 
-                    <c:choose>
-                        <c:when test="${not empty sessionScope.profileImageUrl}">
-
-                            <img
-                                src="${ctx}${sessionScope.profileImageUrl}"
-                                alt="내 프로필"
-                                class="header-profile-image"
-                                onerror="this.onerror=null;this.src='${ctx}/assets/som.png';">
-
-                        </c:when>
-
-                        <c:otherwise>
-
-                            <img
-                                src="${ctx}/assets/som.png"
-                                alt="기본 프로필"
-                                class="header-profile-image">
-
-                        </c:otherwise>
-                    </c:choose>
+                    <img class="header-profile-image cm-avatar" alt="내 프로필"
+                         src="${ctx}/assets/cotton/cotton.png"
+                         data-cm-user="${sessionScope.userId}"
+                         data-cm-photo="<c:out value='${sessionScope.profileImageUrl}'/>"
+                         data-cm-root="${ctx}">
 
                 </a>
 

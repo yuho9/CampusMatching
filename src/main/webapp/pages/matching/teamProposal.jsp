@@ -10,8 +10,11 @@
     <title>팀원 제안 | 팀플 매칭</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/teamProposal.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/forms.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
-<body>
+<body class="cm-page cm-editor cm-teamProposal">
 
 <jsp:include page="../common/header.jsp" />
 

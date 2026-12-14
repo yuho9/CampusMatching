@@ -20,9 +20,13 @@
 <link rel="stylesheet"
     href="${pageContext.request.contextPath}/css/portfolioForm.css?v=3">
 
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/forms.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/profile.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
 
-<body>
+<body class="cm-page cm-profile cm-portfolioForm">
 
     <jsp:include page="../common/header.jsp" />
 
@@ -64,7 +68,8 @@
                                         <c:when test="${not empty profile.imageUrl}">
 
                                             <img
-                                                src="${pageContext.request.contextPath}${profile.imageUrl}"
+                                                data-cm-original data-cm-root="${pageContext.request.contextPath}" data-cm-user="${sessionScope.userId}"
+                                            src="${pageContext.request.contextPath}${profile.imageUrl}"
                                                 alt="프로필 이미지"
                                                 class="profile-image">
 
@@ -73,7 +78,7 @@
                                         <c:otherwise>
 
                                             <img
-                                                src="${pageContext.request.contextPath}/assets/som.png"
+                                                src="${pageContext.request.contextPath}/assets/cotton/cotton.png" data-cm-root="${pageContext.request.contextPath}" data-cm-user="${sessionScope.userId}"
                                                 alt="기본 프로필 이미지"
                                                 class="profile-image">
 

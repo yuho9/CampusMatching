@@ -22,8 +22,11 @@
   
 
 
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/management.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
-<body class="matching-page layout-page" data-matching-mode="leader">
+<body class="cm-page cm-management cm-matching-leader matching-page layout-page" data-matching-mode="leader">
 <jsp:include page="../common/header.jsp" />
 <main class="workspace">
 <aside class="sidebar" aria-label="매칭관리 사이드바">

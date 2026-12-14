@@ -1,0 +1,48 @@
+.cm-page.cm-login main.login-main {
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 0 #f6eee7;
+    flex: none;
+}
+.cm-login .auth-art {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--paper);
+    outline: 1px dashed var(--thread);
+    outline-offset: -10px;
+    min-height: 0;
+    border-radius: 24px;
+}
+.cm-login .intro-content { padding: 54px 11% 0 }
+.cm-login .intro-content h2 { color: var(--text); font-size: clamp(26px,3vw,36px) }
+.cm-login .intro-content p { margin-top: 18px; color: var(--muted); font-size: 16px; line-height: 1.6 }
+.cm-login .intro-label { color: var(--wine); font-weight: 700 }
+.cm-login .cm-campus { width: 94%; margin: 18px auto 32px }
+.cm-login .auth-form { padding: 52px 10%; justify-content: center }
+.cm-login .auth-form form { width: 100% }
+.cm-login .signup-guide { border-top: 1px dashed var(--thread) }
+.cm-registerForm .register-heading {
+    background: var(--paper);
+    border-radius: 22px;
+    padding: 24px 6%;
+    outline: 1px dashed var(--thread);
+    outline-offset: -8px;
+    position: relative;
+}
+.cm-registerForm .cm-campus { position: absolute; right: 5%; width: 42%; top: 50%; transform: translateY(-50%) }
+.cm-error main .card { background: var(--paper); outline: 1px dashed var(--thread); outline-offset: -9px }
+.cm-error .card .code { color: var(--wine) }
+.cm-error .notice { background: #ffffffc9; border-radius: 14px }
+.cm-error .card-top::before { content: ""; width: 120px; height: 110px; background: url(spool.png) center/contain no-repeat }
+.cm-error .illust { display: none }
+@media (max-width: 768px) {
+    .cm-login .login-main { flex-direction: column }
+    .cm-login .intro-content { padding: 24px 22px 0 }
+    .cm-login .intro-content p, .cm-login .intro-label { display: none }
+    .cm-login .cm-campus { width: min(72%,300px); margin: 4px auto 16px }
+    .cm-login .auth-form { padding: 26px 20px }
+    .cm-error .actions { flex-wrap: wrap }
+}

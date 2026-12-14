@@ -56,9 +56,12 @@
 	}
 }
 </style>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/forms.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
 
-<body>
+<body class="cm-page cm-editor cm-projectForm">
 
 	<jsp:include page="../common/header.jsp" />
 

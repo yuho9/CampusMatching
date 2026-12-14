@@ -124,9 +124,13 @@
             return true;
         }
     </script>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/forms.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/auth.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
 
-<body>
+<body class="cm-page cm-auth cm-registerForm">
 
     <jsp:include page="../common/header.jsp" />
 
@@ -135,6 +139,7 @@
         <div class="register-container">
 
             <div class="register-heading">
+                <img class="cm-campus" src="${pageContext.request.contextPath}/assets/cotton/campus.png" alt="">
 
                 <span class="register-label">JOIN US</span>
 
@@ -243,11 +248,7 @@
 
                 <p id="registerError"
                    class="register-error"
-                   role="alert">
-
-                    <c:out value="${registerError}" />
-
-                </p>
+                   role="alert"><c:out value="${registerError}" /></p>
 
                 <div class="register-buttons">
 

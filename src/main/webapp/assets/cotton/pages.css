@@ -1,0 +1,112 @@
+/* Shared palette and interactive states. Home has its own layout. */
+body.cm-page {
+    --wine: #570c28;
+    --primary: var(--wine);
+    --main: var(--wine);
+    --burgundy: var(--wine);
+    --bg: #fffdfb;
+    --text: #282329;
+    --ink: var(--text);
+    --muted: #72696b;
+    --gray: var(--muted);
+    --border: #e8e1dc;
+    --line: var(--border);
+    --cream: #fff8ec;
+    --sand: #fff4e6;
+    --rose: #fff0f3;
+    --thread: #d8b394;
+    --paper: linear-gradient(110deg,#fff4e6,#fff8ec 55%,#faefd9);
+    --measure: min(1120px,92%);
+    background: var(--bg);
+    color: var(--text);
+    font: 450 16px/1.5 Pretendard,sans-serif;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+.cm-page main :where(input,select,textarea,button,a), .cm-page dialog * {
+    font-family: inherit;
+    letter-spacing: inherit;
+}
+.cm-page main h1 {
+    color: var(--text);
+    font-size: clamp(26px,3vw,36px);
+    line-height: 1.3;
+    font-weight: 750;
+    letter-spacing: -.045em;
+    word-break: keep-all;
+}
+.cm-page main :is(h2,h3) { letter-spacing: -.035em; line-height: 1.35 }
+.cm-page main :is(.eyebrow,[class$="-eyebrow"],.label,.register-label,.login-label) {
+    color: var(--wine);
+    font-size: 13px;
+    font-weight: 700;
+}
+.cm-page main :is(.muted,.subtitle,.hint,.note,.status-note) { color: var(--muted) }
+.cm-page :is(main,dialog) :is(button,.btn,[class$="-btn"],.chip-toggle,.tab) {
+    min-height: 44px;
+    font-family: inherit;
+}
+.cm-page main :is(.btn,[class$="-btn"],.chip-toggle,.sort-btn) { border-radius: 12px }
+.cm-page main :is(.portfolio-btn.primary,.btn-primary,.btn.primary,.action-primary,.buttons button,.register-buttons button,
+    .account-save-btn,.password-save-btn,.profile-edit-save-btn,.project-submit-btn,.apply-submit-btn,
+    .proposal-submit-btn,.portfolio-create-btn,.withdraw-submit):not(:disabled) {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: white;
+    border-radius: 12px;
+    outline: 1px dashed #e2b9ab;
+    outline-offset: -5px;
+}
+.cm-page main :is(.btn,[class$="-btn"],.buttons button,.register-buttons button):not(:disabled):hover {
+    filter: brightness(.94);
+    box-shadow: 0 2px 0 #570c2824;
+}
+.cm-page :is(main,dialog) :is(button,input,select,textarea):disabled { cursor: not-allowed; opacity: .65 }
+.cm-page :is(main,dialog,.sidebar) :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible {
+    outline: 3px solid #8c2045;
+    outline-offset: 3px;
+}
+.cm-page main :is(.action-primary,.action-secondary,.profile-photo-upload-btn,.mypage-account-link) {
+    min-height: 44px;
+}
+.cm-page :is(.card,.panel,.side-card,.data-card,.form-card,.profile-card,.portfolio-content-card,
+    .project-form-card,.team-proposal-card,.project-apply-card,.account-edit-card,.password-edit-card,
+    .profile-edit-card,.withdraw-card,.register-form,.application-modal-card,.proposal-modal-card,dialog) {
+    background-color: white;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    box-shadow: 0 3px 0 #f6eee7;
+    min-width: 0;
+}
+.cm-page main :is(.tag,.portfolio-tag,.leader-badge,.visibility-tag) {
+    border-radius: 7px;
+    background: #f7f4f1;
+    color: #57555d;
+    font-size: 13px;
+    padding: 4px 9px;
+}
+.cm-page main :is(.empty,.portfolio-empty,.picked-empty:only-child) {
+    border: 1px dashed var(--thread);
+    border-radius: 16px;
+    color: var(--muted);
+    background: #fffaf4;
+}
+.cm-page main .empty {
+    padding: 90px 18px 30px;
+    text-align: center;
+    background: #fffaf4 url(cotton.png) center 18px/64px auto no-repeat;
+}
+.cm-page main :is(.card-actions,.card-foot,.project-form-buttons,.form-actions,.profile-edit-actions,
+    .project-apply-buttons,.team-proposal-buttons,.account-edit-buttons,.withdraw-buttons,.password-edit-buttons) {
+    border-top: 1px dashed #ccb5a0;
+    padding-top: 16px;
+    gap: 10px;
+}
+.cm-page dialog { max-width: 92vw; max-height: 90dvh; overflow: auto; color: var(--text) }
+.cm-page dialog::backdrop { background: #32102055 }
+.cm-page :is(.proposal-modal-card,.application-modal-card) { outline: 1px dashed var(--thread); outline-offset: -8px }
+@media (max-width: 680px) {
+    .cm-page main :is(.section-head,.card-actions,.card-head,.week-nav,.form-actions) { flex-wrap: wrap }
+    .cm-page main :is(input,select,textarea) { min-width: 0; max-width: 100% }
+    .cm-page main :is(.card-actions,.form-actions) > * { max-width: 100% }
+}

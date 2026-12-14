@@ -1,0 +1,94 @@
+.cm-page:is(.cm-editor,.cm-profile,.cm-auth) main {
+    width: var(--measure);
+    margin: 34px auto 0;
+    padding: 0;
+    background: transparent;
+    min-height: 0;
+}
+.cm-page main :is(.project-form-heading,.team-proposal-heading,.project-apply-heading,.profile-edit-heading,
+    .account-edit-heading,.password-edit-heading,.withdraw-heading,.form-heading,.portfolio-heading) {
+    margin-bottom: 22px;
+    padding: 0 75px 0 0;
+    background: url(pencil.png) right center/64px auto no-repeat;
+}
+.cm-page main :is(.team-proposal-heading,.project-apply-heading) { background-image: url(plane.png) }
+.cm-page main :is(.account-edit-heading,.password-edit-heading,.withdraw-heading) { background-image: url(spool.png) }
+.cm-page main .portfolio-heading { background-image: url(book.png) }
+.cm-page main :is(.form-card,.project-form-card,.profile-edit-card,.account-edit-card,.password-edit-card,
+    .withdraw-card,.team-proposal-card,.project-apply-card,.register-form,.portfolio-content-card) {
+    padding: clamp(20px,3vw,34px);
+}
+.cm-page :is(main,dialog) :is(input:not([type]),input:is([type=text],[type=date],[type=time],[type=email],
+    [type=password],[type=tel],[type=number],[type=url],[type=search]),textarea,select) {
+    min-height: 46px;
+    min-width: 0;
+    max-width: 100%;
+    background-color: #fff;
+    color: var(--text);
+    border: 1px solid #d9cec8;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 10px 13px;
+}
+.cm-page main :is(textarea,input)::placeholder { color: #786f71 }
+.cm-page main :is(input,select,textarea):focus { border-color: var(--wine) }
+.cm-page main :is(input,textarea):read-only:not([type=checkbox],[type=radio],[type=file]) { background-color: #faf7f4 }
+.cm-page main :is(input,textarea)[aria-invalid=true] { border-color: #ac2445 }
+.cm-page main :is(input[type=checkbox],input[type=radio]) { accent-color: var(--wine) }
+.cm-page main input[type=file] { max-width: 100%; color: var(--muted); font-size: 14px }
+.cm-page input::file-selector-button {
+    background: var(--cream);
+    color: var(--wine);
+    border: 1px dashed var(--thread);
+    border-radius: 12px;
+    margin-right: 10px;
+    padding: 10px 14px;
+    min-height: 44px;
+    cursor: pointer;
+}
+.cm-page :is(.account-locked-box,.current-pdf-info,.password-change-box,.profile-edit-photo-section,.edit-entry) {
+    border: 1px dashed var(--thread);
+    background: #fffaf5;
+    padding: 18px;
+    border-radius: 14px;
+}
+.cm-page .profile-edit-avatar { border: 3px solid white; outline: 1px dashed var(--thread); background: var(--cream) }
+.cm-page .withdraw-warning { background: #fff3f3; border: 1px dashed #c9858b; border-radius: 14px }
+.cm-page :is(.warning-title,.withdraw-error,.form-error,.login-error,.register-error) { color: #97213f }
+.cm-page :is(.skill-input-row,.form-field,.form-column,.profile-edit-photo-controls,.current-pdf-file) { min-width: 0 }
+.cm-page :is(.form-notice,.owner-note,.portfolio-notice,.profile-edit-field-help,.project-field-help) { color: var(--muted) }
+@media (max-width: 720px) {
+    .cm-page:is(.cm-editor,.cm-profile,.cm-auth) main { margin-top: 22px }
+    .cm-page main :is(.project-form-grid,.portfolio-form-grid,.settings-layout,.register-fields,.recruit-category-grid) {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .cm-page main :is(.skill-input-row,.profile-photo-buttons,.profile-edit-photo-section,.current-pdf-info,
+        .portfolio-owner-actions,.portfolio-heading-top,.password-change-box,.form-actions,.profile-edit-actions) {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .cm-page main :is(.skill-input-row,.form-actions,.profile-photo-buttons) > * { max-width: 100% }
+    .cm-page main .edit-entry { padding: 14px }
+    .cm-page main :is(input,textarea,select) { font-size: 16px }
+}
+
+.cm-page main :is(.form-field,.register-field,.project-field,.profile-edit-field,.account-field,.password-field) > label {
+    color: var(--text);
+    font-weight: 650;
+}
+.cm-page main :is(.register-error,.login-error,.portfolio-form-error,.account-edit-error,.password-server-error,.withdraw-error):not(:empty) {
+    border-radius: 10px;
+    border-left: 3px solid #a64157;
+    padding: 10px 14px;
+    background: #fff2f4;
+    color: #872748;
+}
+.cm-page main :is(.account-edit-success,.password-server-success):not(:empty) {
+    color: #30563a;
+    background: #edf7ef;
+    padding: 10px 14px;
+    border-radius: 10px;
+}
+.cm-page :is(.check-row,.agreement-label) { min-height: 44px; align-items: center }
+.cm-page input[type=file]:focus-visible::file-selector-button { border-color: var(--wine) }

@@ -39,9 +39,13 @@
             return true;
         }
     </script>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/forms.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/auth.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
 
-<body>
+<body class="cm-page cm-auth cm-login">
     <jsp:include page="../common/header.jsp" />
 
     <main class="login-main">
@@ -62,6 +66,7 @@
                     함께 시작하고, 끝까지 완성해요.
                 </p>
             </div>
+            <img class="cm-campus" src="${pageContext.request.contextPath}/assets/cotton/campus.png" alt="">
         </section>
 
         <section class="auth-form">

@@ -29,13 +29,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>프로젝트 탐색 · 팀플 매칭</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<%= ctx %>/css/common.css">
     <link rel="stylesheet" href="<%= ctx %>/css/project-list.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/discover.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
+<script defer src="${pageContext.request.contextPath}/assets/cotton/pager.js"></script>
 </head>
-<body>
+<body class="cm-page cm-discover cm-project-list">
 
 <jsp:include page="/pages/common/header.jsp" />
 
@@ -202,7 +203,7 @@
         <span>검색어나 필터를 바꿔서 다시 찾아보세요.</span>
     </div>
     <% } else { %>
-    <section class="grid">
+    <section class="grid" data-cm-results tabindex="-1">
         <% int no = 0; for (ProjectCard c : cards) { no++;
                Project p = c.getProject();
                boolean recruiting = (p.getStatus() == null || p.getStatus() == ProjectStatus.RECRUITING);
@@ -212,11 +213,8 @@
                String catName = (c.getCategory() == null) ? "PROJECT" : c.getCategory().getName();
         %>
         <article class="card">
-            <div class="thumb">
-                <div><b><%= esc(catName) %></b><small>함께 만들어갈 다음 프로젝트</small></div>
-                <span class="num"><%= String.format("%02d", no) %> ↗</span>
-            </div>
             <div class="card-top">
+                <span class="cm-category"><%= esc(catName) %></span>
 				<span class="pill <%= pillClass %>"><%= statusText %></span>                
 				<form method="post" action="<%= ctx %>/projects/scrap">
                     <input type="hidden" name="projectId" value="<%= p.getProjectId() %>">
@@ -234,6 +232,7 @@
                 <% for (Tag t : c.getTags()) { if (!t.isPosition()) { %><span class="tag"><%= esc(t.getName()) %></span><% } } %>
             </div>
             <div class="card-foot">
+                <span class="num"><%= String.format("%02d", no) %></span>
                 <span>참여 <%= c.getActiveMemberCount() %> / <%= p.getMaxMembers() %>명 · <%= md(p.getRecruitmentEnd()) %> 마감</span>
                 <a href="<%= ctx %>/projects/detail?projectId=<%= p.getProjectId() %>">자세히 보기 ↗</a>
             </div>

@@ -7,7 +7,10 @@
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/workspace.css?v=12">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/workspace-enhancements.css?v=13">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/mission-actions.css?v=1">
-</head><body>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/studio.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
+</head><body class="cm-page cm-studio cm-mission">
 <%@ include file="/pages/common/header.jsp" %>
 <div class="workspace"><%@ include file="/pages/workspace/workspace-sidebar.jsp" %>
 <main class="content" id="mission-list-page" data-leader="${isProjectLeader}">

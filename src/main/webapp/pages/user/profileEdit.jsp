@@ -24,9 +24,12 @@
 
       href="${pageContext.request.contextPath}/css/profileEdit.css?v=3">
 
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/forms.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
 
-<body>
+<body class="cm-page cm-editor cm-profileEdit">
 
 	<jsp:include page="../common/header.jsp" />
 
@@ -71,8 +74,9 @@
 							<c:when test="${not empty profile.imageUrl}">
 
 								<img id="profilePreview" class="profile-edit-image"
+                                    data-cm-root="${pageContext.request.contextPath}" data-cm-user="${sessionScope.userId}"
 
-									src="${pageContext.request.contextPath}${fn:escapeXml(profile.imageUrl)}"
+									data-cm-original src="${pageContext.request.contextPath}${fn:escapeXml(profile.imageUrl)}"
 
 									alt="프로필 이미지 미리보기">
 
@@ -81,8 +85,9 @@
 							<c:otherwise>
 
 								<img id="profilePreview" class="profile-edit-image"
+                                    data-cm-root="${pageContext.request.contextPath}" data-cm-user="${sessionScope.userId}"
 
-									src="${pageContext.request.contextPath}/assets/som.png"
+									src="${pageContext.request.contextPath}/assets/cotton/cotton.png"
 
 									alt="기본 프로필 이미지">
 
@@ -477,9 +482,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
     const removeImageInput = document.getElementById("removeProfileImage");
 
-    const defaultImageUrl =
-
-        "${pageContext.request.contextPath}/assets/som.png";
+    const defaultImageUrl = imagePreview.dataset.cmDefault ||
+        "${pageContext.request.contextPath}/assets/cotton/cotton.png";
 
     let temporaryImageUrl = null;
 

@@ -23,15 +23,14 @@ if (members == null) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>팀원 탐색 · 팀플 매칭</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-	href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
-	rel="stylesheet">
 <link rel="stylesheet" href="<%=ctx%>/css/common.css">
 <link rel="stylesheet" href="<%=ctx%>/css/member-list.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/discover.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
+<script defer src="${pageContext.request.contextPath}/assets/cotton/pager.js"></script>
 </head>
-<body>
+<body class="cm-page cm-discover cm-member-list">
 
 	<jsp:include page="/pages/common/header.jsp" />
 
@@ -212,7 +211,7 @@ if (members == null) {
 		<%
 		} else {
 		%>
-		<section class="grid">
+		<section class="grid" data-cm-results tabindex="-1">
 			<%
 			for (MemberCard m : members) {
 				String nick = (m.getNickname() == null || m.getNickname().isEmpty()) ? "?" : m.getNickname();
@@ -220,7 +219,9 @@ if (members == null) {
 			%>
 			<article class="card">
 				<div class="card-head">
-					<span class="avatar"><%=esc(initial)%></span>
+					<img class="avatar cm-avatar" alt="<%=esc(initial)%>" src="<%=ctx%>/assets/cotton/cotton.png"
+                         data-cm-user="<%=m.getUserId()%>" data-cm-root="<%=ctx%>"
+                         data-cm-photo="/profile/image?userId=<%=m.getUserId()%>">
 					<div class="who">
 						<b><%=esc(nick)%></b><small><%=esc(m.getDesiredPosition())%></small>
 					</div>

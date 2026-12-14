@@ -15,8 +15,11 @@
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/matching-pages.css">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/matching-actions.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/management.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
-<body class="matching-page layout-page">
+<body class="cm-page cm-management cm-my-projects matching-page layout-page">
 <jsp:include page="../common/header.jsp" />
 <main class="workspace">
 <aside class="sidebar" aria-label="내 프로젝트 사이드바">

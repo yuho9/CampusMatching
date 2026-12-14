@@ -8,8 +8,11 @@
   <title>프로젝트 대시보드</title>
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
   <link rel="stylesheet" href="${pageContext.request.contextPath}/css/workspace.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/studio.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
-<body>
+<body class="cm-page cm-studio cm-dashboard">
 <%@ include file="/pages/common/header.jsp" %>
 <div class="workspace">
   <%@ include file="/pages/workspace/workspace-sidebar.jsp" %>

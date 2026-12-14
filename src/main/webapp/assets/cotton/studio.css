@@ -1,0 +1,105 @@
+.cm-studio .workspace {
+    width: var(--measure);
+    margin: 32px auto 0;
+    gap: 22px;
+    align-items: start;
+    min-height: 0;
+    flex: 1;
+}
+.cm-studio .workspace .sidebar {
+    width: 190px;
+    padding: 20px 14px;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    box-shadow: 0 3px 0 #f6eee7;
+}
+.cm-studio .sidebar small { color: var(--wine); font-weight: 700; text-align: center; letter-spacing: .04em }
+.cm-studio .sidebar a {
+    min-height: 44px;
+    padding: 12px 6px 12px 44px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    background: var(--icon) 9px center/26px auto no-repeat;
+}
+.cm-studio .sidebar a:nth-of-type(1) { --icon: url(book.png) }
+.cm-studio .sidebar a:nth-of-type(2) { --icon: url(check.png) }
+.cm-studio .sidebar a:nth-of-type(3) { --icon: url(calendar.png) }
+.cm-studio .sidebar a:is(.active,:hover) { background-color: var(--rose); color: var(--wine) }
+.cm-studio main.content { width: 100%; padding: 0; margin: 0; min-width: 0 }
+.cm-studio main > .eyebrow { letter-spacing: .08em }
+.cm-studio main > h1 { margin: 6px 0 10px }
+.cm-studio main > .muted { margin-bottom: 24px }
+.cm-studio .panel { padding: 20px; min-width: 0 }
+.cm-studio .metrics .panel {
+    padding: 22px;
+    outline: 1px dashed var(--thread);
+    outline-offset: -7px;
+    background: var(--icon) right 16px top 14px/38px auto no-repeat,var(--paper);
+}
+.cm-studio .metrics .panel:first-child { --icon: url(check.png) }
+.cm-studio .metrics .panel:nth-child(2) { --icon: url(spool.png) }
+.cm-studio .metrics .panel:nth-child(3) { --icon: url(calendar.png) }
+.cm-studio .metrics .panel > p { padding-right: 36px }
+.cm-studio .metrics .panel strong { color: var(--wine); font-size: 23px }
+.cm-studio progress { accent-color: var(--wine) }
+.cm-studio .section-head { margin: 4px 0 14px; flex-wrap: wrap }
+.cm-studio .section-head h2 { margin: 0; font-size: 20px }
+.cm-studio :is(.task,.mission-row) { border-bottom: 1px dashed #ccb5a0; padding-block: 14px }
+.cm-studio .mission-legend { padding: 12px; background: var(--cream); border-radius: 12px; flex-wrap: wrap }
+.cm-studio .mission-empty { padding: 24px 12px; border: 1px dashed var(--thread); text-align: center; border-radius: 12px }
+.cm-studio :is(.mission-actions,.mission-assign-form,.week-nav,.availability-toolbar-actions) { flex-wrap: wrap; gap: 6px }
+.cm-studio :is(.mission-actions,.mission-info,.mission-row,.mission-assign-form) { min-width: 0; max-width: 100% }
+.cm-studio .btn:not(.secondary,.light,.danger,.outline) { background: var(--wine); border-color: var(--wine); color: white }
+.cm-studio .calendar-wrap { max-width: 100%; overflow: auto; border-radius: 14px; border: 1px solid var(--line) }
+.cm-studio .calendar th { background: var(--cream); color: var(--wine) }
+.cm-studio .calendar :is(td,th) { border-color: var(--line) }
+.cm-studio dialog :is(input,select,textarea) { max-width: 100%; min-width: 0; border: 1px solid #d9cec8; border-radius: 10px; padding: 10px }
+#mission-list-page .todo-toggle-form { flex-basis: 44px }
+#mission-list-page .todo-check-toggle { width: 44px; height: 44px; border-radius: 50% }
+.cm-studio .calendar-wrap:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px }
+.cm-studio .calendar :is(th,td):first-child:not([colspan]) { position: sticky; left: 0; z-index: 1 }
+.cm-studio .calendar thead th:first-child { z-index: 2 }
+.cm-studio .calendar td:first-child:not([colspan]) { background: var(--cream) }
+.cm-studio dialog .slot:focus-visible { outline-offset: -3px }
+@media (max-width: 1060px) {
+    .cm-studio .workspace { display: block }
+    .cm-studio .workspace .sidebar { display: flex; gap: 6px; width: 100%; margin-bottom: 22px; padding: 8px; flex-wrap: wrap }
+    .cm-studio .sidebar small { display: none }
+    .cm-studio .sidebar a { flex: 1; text-align: center; margin: 0; background-position: 12% center }
+}
+@media (max-width: 780px) {
+    .cm-studio .workspace { margin-top: 18px }
+    .cm-studio .workspace .two, .cm-studio .workspace .cards { grid-template-columns: minmax(0,1fr) }
+    .cm-studio .sidebar a { font-size: 14px; padding: 12px 2px; background-image: none }
+    .cm-studio .panel { padding: 16px }
+    .cm-studio .section-head { gap: 8px }
+    .cm-studio .mission-row { flex-wrap: wrap }
+    .cm-studio .mission-actions { width: 100% }
+    .cm-studio .week-nav { display: grid; width: 100%; grid-template-columns: auto 1fr auto }
+    .cm-studio .week-nav h2 { font-size: 16px; text-align: center }
+    .cm-studio .week-nav .btn { font-size: 14px; padding-inline: 9px }
+    .cm-studio .availability-dialog-layout { min-width: 0 }
+}
+
+/* Notebook sections */
+.cm-studio .workspace main > .two > .panel,
+.cm-dashboard main > section.panel {
+    border-top: 4px solid #cf9eaa;
+    background: linear-gradient(white, #fffcfa);
+}
+.cm-studio .workspace main > .two > .panel:nth-child(even) { border-top-color: #94b1a0 }
+.cm-studio .two .section-head h2::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    margin-right: 7px;
+    vertical-align: middle;
+    background: url(pencil.png) center/contain no-repeat;
+}
+.cm-studio .two .panel:nth-child(even) h2::before { background-image: url(check.png) }
+.cm-schedule .two .section-head h2::before { background-image: url(calendar.png) }
+.cm-studio .panel .mission-row:last-child, .cm-dashboard .panel .task:last-child { border-bottom: 0 }
+.cm-studio .panel .progress-row { padding-block: 10px }
+.cm-studio .panel .progress-row + .progress-row { border-top: 1px dashed var(--thread) }

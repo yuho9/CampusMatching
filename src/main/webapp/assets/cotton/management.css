@@ -1,0 +1,78 @@
+.cm-management .workspace {
+    width: var(--measure);
+    margin: 34px auto 0;
+    gap: 20px;
+}
+.cm-management .workspace-main { background: transparent; border: 0 }
+.cm-management .workspace-inner { padding: 0 }
+.cm-management .sidebar {
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    box-shadow: 0 3px 0 #f6eee7;
+    padding: 22px 16px;
+}
+.cm-management .sidebar > .eyebrow {
+    padding-left: 38px;
+    background: url(book.png) left center/30px auto no-repeat;
+    line-height: 34px;
+}
+.cm-management .sidebar-section + .sidebar-section { border-top: 1px dashed var(--thread) }
+.cm-management .sidebar .sidebar-link { min-height: 44px; font-size: 14px; border-radius: 12px }
+.cm-management .sidebar .sidebar-link.active { color: var(--wine); background: var(--rose); font-weight: 700 }
+.cm-management .workspace-intro {
+    padding: 24px 90px 24px 26px;
+    background: url(plane.png) right 24px center/60px auto no-repeat, var(--paper);
+    outline: 1px dashed var(--thread);
+    outline-offset: -8px;
+    border-radius: 19px;
+}
+.cm-my-projects .workspace-intro { background-image: url(spool.png),var(--paper) }
+.cm-management .tabs { gap: 12px; flex-wrap: wrap }
+.cm-management .tabs .tab.active { color: var(--wine); border-bottom-color: var(--wine) }
+.cm-management .tab-count { border-radius: 8px; padding-inline: 7px }
+.cm-management .helper-strip { border-radius: 12px; background: #f7f4f1; color: var(--muted) }
+.cm-management .data-card { padding: 22px }
+.cm-management .data-card .card-head { margin-bottom: 12px; gap: 12px }
+.cm-management .data-card .status { border-radius: 8px; font-size: 13px; padding: 6px 10px }
+.cm-management .card-detail, .cm-management .applied-message { background: #fffaf4; border-radius: 12px }
+.cm-management .applied-thumb { background: var(--paper); border-radius: 14px; outline: 1px dashed var(--thread); outline-offset: -5px }
+.cm-management .data-card .card-actions { display: flex; flex-wrap: wrap }
+.cm-management .card-actions form { max-width: 100% }
+.cm-management .progress-row .progress-track { border-radius: 8px; background: #f5ece5 }
+.cm-management .progress-track .progress-fill { background-color: var(--wine) }
+@media (max-width: 900px) {
+    .cm-management .workspace { display: grid; grid-template-columns: minmax(0,1fr); margin-top: 20px }
+    .cm-management .sidebar { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px }
+    .cm-management .sidebar > .eyebrow { display: none }
+    .cm-management .sidebar .sidebar-section { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin: 0; padding: 4px 0 }
+    .cm-management .sidebar :is(.sidebar-title,.sidebar-subtitle) { width: 100%; margin: 4px 0; font-size: 14px }
+    .cm-management .sidebar .sidebar-link { padding: 11px 7px; font-size: 13px; background: #faf7f4 }
+    .cm-management .sidebar .sidebar-link.active { background: var(--rose) }
+    .cm-management .workspace-intro { padding: 20px 68px 20px 20px; background-size: 40px auto,cover; background-position: right 15px center,center }
+    .cm-management .data-card { padding: 16px }
+    .cm-management .data-card.applied-project-card { grid-template-columns: minmax(0,1fr) }
+    .cm-management .tabs { gap: 6px }
+    .cm-management .tabs .tab { padding-inline: 6px; font-size: 14px; white-space: normal }
+}
+
+/* Correspondence */
+.cm-management .panel-list :is(.matching-card,.applied-project-card) {
+    background: repeating-linear-gradient(125deg,#b56579 0 10px,#fff 10px 18px,#e5c299 18px 28px,#fff 28px 36px) top/100% 5px no-repeat, white;
+    padding-top: 26px;
+}
+.cm-management .panel-list .matching-person {
+    border: 1px dashed var(--thread);
+    border-radius: 14px;
+    background: #fffaf3 url(heart.png) right 12px top 12px/32px auto no-repeat;
+    padding: 18px;
+}
+.cm-management .panel-list .matching-person h3 { padding-right: 34px }
+.cm-management .panel-list :is(.card-detail,.applied-message) {
+    background: repeating-linear-gradient(transparent 0 27px,#eee4de 27px 28px), #fffaf6;
+    color: var(--text);
+    line-height: 28px;
+    padding: 0 14px 14px;
+    border-top: 12px solid #fffaf6;
+    border-radius: 12px;
+}
+.cm-management .applied-message summary { cursor: pointer; font-weight: 650; color: var(--wine) }

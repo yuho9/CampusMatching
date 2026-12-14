@@ -25,8 +25,11 @@
     
     
     
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/management.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
-<body class="matching-page layout-page" data-matching-mode="member">
+<body class="cm-page cm-management cm-matching-member matching-page layout-page" data-matching-mode="member">
 
     
     <jsp:include page="../common/header.jsp" />

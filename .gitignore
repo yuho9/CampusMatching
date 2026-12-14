@@ -45,3 +45,6 @@ Thumbs.db
 # Local environment
 .env
 .env.*
+
+# UI design handoff reference files
+docs/design/handoff/

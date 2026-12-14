@@ -8,8 +8,11 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/common.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/workspace.css?v=12">
 <link rel="stylesheet" href="${pageContext.request.contextPath}/css/workspace-enhancements.css?v=15">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/studio.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
-<body>
+<body class="cm-page cm-studio cm-schedule">
 <%@ include file="/pages/common/header.jsp" %>
 <div class="workspace">
     <%@ include file="/pages/workspace/workspace-sidebar.jsp" %>
@@ -71,7 +74,7 @@
     <h2>주간 달력</h2>
     <p class="muted">00:00 ~ 24:00 · 30분 단위 · 매주 반복 · 아무도 가능하지 않은 시간대는 접어서 표시합니다.</p>
     <div id="calendar-legend" class="legend"></div>
-    <div class="calendar-wrap">
+    <div class="calendar-wrap" tabindex="0" role="region" aria-labelledby="week-title">
         <table class="calendar" id="weekly-calendar"><thead></thead><tbody></tbody></table>
     </div>
 </section>

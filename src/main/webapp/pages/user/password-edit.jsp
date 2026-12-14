@@ -16,9 +16,12 @@
 
     <link rel="stylesheet"
           href="${pageContext.request.contextPath}/css/password-edit.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/pages.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/cotton/forms.css">
+<link rel="icon" type="image/png" href="${pageContext.request.contextPath}/assets/cotton/logo.png">
 </head>
 
-<body>
+<body class="cm-page cm-editor cm-password-edit">
     <jsp:include page="../common/header.jsp" />
 
     <main class="password-edit-main">
