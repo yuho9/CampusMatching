@@ -1,5 +1,6 @@
 package com.campusmatching.model.dao;
 
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -37,7 +38,15 @@ public class HomeRecommendationDAO {
                 project.put("achievementScore", calculateAchievementScore(ownerId));
             }
 
-            return rank(projects, interests, limit);
+            List<Map<String, Object>> ranked = rank(projects, interests, limit);
+            // Materialize only the selected descriptions while the JDBC session is open.
+            for (Map<String, Object> project : ranked) {
+                if (project.get("description") instanceof Clob clob) {
+                    int length = Math.toIntExact(clob.length());
+                    project.put("description", length == 0 ? "" : clob.getSubString(1, length));
+                }
+            }
+            return ranked;
         }
     }
 
